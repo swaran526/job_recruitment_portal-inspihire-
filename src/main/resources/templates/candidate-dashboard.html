@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Dashboard | InspiHire</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f9ff;
+    overflow-x:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:270px;
+    height:100vh;
+    background:linear-gradient(180deg,#0077ff,#005ce6);
+    padding:35px 25px;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:50px;
+}
+
+.logo span{
+    color:#9fd0ff;
+}
+
+.sidebar-menu{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar-menu li{
+    margin-bottom:18px;
+}
+
+.sidebar-menu a{
+    text-decoration:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 18px;
+    border-radius:16px;
+    transition:0.3s;
+}
+
+.sidebar-menu a:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateX(5px);
+}
+
+/* MAIN */
+
+.main-content{
+    margin-left:270px;
+    padding:40px;
+}
+
+/* TOPBAR */
+
+.topbar{
+    background:white;
+    padding:22px 30px;
+    border-radius:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    margin-bottom:35px;
+}
+
+.welcome h2{
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:#6b7280;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-circle{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0077ff,#00a2ff);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+}
+
+/* CARDS */
+
+.dashboard-card{
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 45px rgba(0,119,255,0.12);
+}
+
+.card-icon{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:#edf5ff;
+    color:#0077ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.dashboard-card h3{
+    font-size:34px;
+    font-weight:800;
+}
+
+.dashboard-card p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+/* JOB SECTION */
+
+.job-section{
+    margin-top:40px;
+}
+
+.job-card{
+    background:white;
+    border-radius:24px;
+    padding:28px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.06);
+    margin-bottom:25px;
+}
+
+.job-title{
+    font-weight:700;
+    font-size:22px;
+}
+
+.job-company{
+    color:#6b7280;
+    margin-top:5px;
+}
+
+.form-control{
+    border-radius:12px;
+}
+
+/* STATUS */
+
+.status{
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.approved{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.pending{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Inspi<span>Hire</span>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+          <a href="#">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-briefcase-fill"></i>
+                Applied Jobs
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-bookmark-fill"></i>
+                Saved Jobs
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-bell-fill"></i>
+                Notifications
+            </a>
+        </li>
+
+        <li>
+            <a href="/profile">
+                <i class="bi bi-person-fill"></i>
+                Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="/">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+
+            <h2>
+                Welcome Back 👋
+            </h2>
+
+            <p>
+                Find your next opportunity with InspiHire.
+            </p>
+
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-circle">
+                S
+            </div>
+
+            <div>
+
+                <h6 class="mb-0 fw-bold"
+                    th:text="${user.email}">
+                    Candidate
+                </h6>
+
+                <small class="text-muted">
+                    Candidate
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+
+                <h3>24</h3>
+
+                <p>
+                    Applied Jobs
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-bookmark-check-fill"></i>
+                </div>
+
+                <h3>12</h3>
+
+                <p>
+                    Saved Jobs
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+
+                <h3>8</h3>
+
+                <p>
+                    Notifications
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- SEARCH + FILTER -->
+
+<div class="job-section">
+
+    <div class="job-card">
+
+        <form action="/search-jobs" method="get">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <input type="text"
+                           name="keyword"
+                           class="form-control"
+                           placeholder="Search job title...">
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <input type="text"
+                           name="company"
+                           class="form-control"
+                           placeholder="Filter company">
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <input type="text"
+                           name="location"
+                           class="form-control"
+                           placeholder="Filter location">
+
+                </div>
+
+                <div class="col-md-2 mb-3">
+
+                    <button class="btn btn-primary w-100">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- AVAILABLE JOBS -->
+
+<div class="job-section">
+
+    <h3 class="fw-bold mb-4">
+        Available Jobs
+    </h3>
+
+    <div th:each="job : ${jobs}" class="job-card">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <div class="job-title"
+                     th:text="${job.title}">
+                    Java Developer
+                </div>
+
+                <div class="job-company">
+
+                    <span th:text="${job.company}">
+                        Infosys
+                    </span>
+
+                    •
+
+                    <span th:text="${job.location}">
+                        Bangalore
+                    </span>
+
+                    •
+
+                    <span th:text="${job.salary}">
+                        ₹8 LPA
+                    </span>
+
+                </div>
+
+                <small class="text-primary fw-bold"
+                       th:text="${job.experience}">
+                    2 Years Experience
+                </small>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <form action="/apply-job"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="candidateName"
+                           th:value="${user.email}">
+
+                    <input type="hidden"
+                           name="candidateEmail"
+                           th:value="${user.email}">
+
+                    <input type="hidden"
+                           name="jobTitle"
+                           th:value="${job.title}">
+
+                    <input type="hidden"
+                           name="company"
+                           th:value="${job.company}">
+
+                    <div class="mb-3 mt-3">
+
+                        <input type="file"
+                               name="resumeFile"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100">
+                        Apply Now
+                    </button>
+
+                </form>
+
+                <form action="/save-job"
+                      method="post"
+                      class="mt-2">
+
+                    <input type="hidden"
+                           name="candidateName"
+                           th:value="${user.email}">
+
+                    <input type="hidden"
+                           name="candidateEmail"
+                           th:value="${user.email}">
+
+                    <input type="hidden"
+                           name="jobTitle"
+                           th:value="${job.title}">
+
+                    <input type="hidden"
+                           name="company"
+                           th:value="${job.company}">
+
+                    <input type="hidden"
+                           name="location"
+                           th:value="${job.location}">
+
+                    <input type="hidden"
+                           name="salary"
+                           th:value="${job.salary}">
+
+                    <button class="btn btn-outline-primary w-100">
+
+                        <i class="bi bi-bookmark"></i>
+
+                        Save Job
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SAVED JOBS -->
+
+<div class="job-section">
+
+    <div class="job-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Saved Jobs
+            </h4>
+
+            <button class="btn btn-primary">
+                View All
+            </button>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(savedJobs)}">
+
+            <p class="text-muted">
+                No saved jobs yet.
+            </p>
+
+        </div>
+
+        <div th:each="saved : ${savedJobs}">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <div class="job-title"
+                         th:text="${saved.jobTitle}">
+                        Java Developer
+                    </div>
+
+                    <div class="job-company">
+
+                        <span th:text="${saved.company}">
+                            Infosys
+                        </span>
+
+                        •
+
+                        <span th:text="${saved.location}">
+                            Bangalore
+                        </span>
+
+                        •
+
+                        <span th:text="${saved.salary}">
+                            ₹8 LPA
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-outline-primary">
+                    Saved
+                </button>
+
+            </div>
+
+            <hr>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RECENT APPLICATIONS -->
+
+<div class="job-section">
+
+    <div class="job-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Recent Applications
+            </h4>
+
+            <button class="btn btn-primary">
+                View All
+            </button>
+
+        </div>
+
+        <div th:each="app : ${applications}"
+             class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <div class="job-title"
+                     th:text="${app.jobTitle}">
+                    Job Title
+                </div>
+
+                <div class="job-company"
+                     th:text="${app.company}">
+                    Company
+                </div>
+
+            </div>
+
+            <span class="status"
+                  th:classappend="
+                  ${app.status == 'Shortlisted'} ? ' approved' :
+                  (${app.status == 'Rejected'} ? ' pending' :
+                  ' pending')"
+                  th:text="${app.status}">
+                Applied
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- OFFER LETTERS -->
+
+<div class="job-section">
+
+    <div class="job-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Offer Letters
+            </h4>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(offerLetters)}">
+
+            <p class="text-muted">
+                No offer letters available yet.
+            </p>
+
+        </div>
+
+        <div th:each="offer : ${offerLetters}">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <div class="job-title"
+                         th:text="${offer.jobTitle}">
+                        Java Developer
+                    </div>
+
+                    <div class="job-company">
+
+                        <span th:text="${offer.company}">
+                            Company
+                        </span>
+
+                        •
+
+                        <span th:text="${offer.salary}">
+                            ₹6 LPA
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <a th:href="@{'/offer-letters/' + ${offer.fileName}}"
+                   target="_blank"
+                   class="btn btn-primary">
+
+                    Download Offer
+
+                </a>
+
+            </div>
+
+            <hr>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- INTERVIEW NOTIFICATIONS -->
+
+<div class="job-section">
+
+    <div class="job-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Interview Notifications
+            </h4>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Job Role</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Mode</th>
+                        <th>Meeting</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="interview : ${interviews}">
+
+                        <td th:text="${interview.jobTitle}">
+                            Java Developer
+                        </td>
+
+                        <td th:text="${interview.interviewDate}">
+                            2026-05-12
+                        </td>
+
+                        <td th:text="${interview.interviewTime}">
+                            10:00
+                        </td>
+
+                        <td th:text="${interview.interviewMode}">
+                            Online
+                        </td>
+
+                        <td>
+
+                            <a th:href="${interview.meetingLink}"
+                               target="_blank"
+                               class="btn btn-primary btn-sm">
+
+                                Join
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

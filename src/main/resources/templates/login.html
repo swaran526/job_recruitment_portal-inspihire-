@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>InspiHire | Inspire People. Hire the Best.</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f6f9ff;
+    color: #0b1324;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 92px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    padding: 0 80px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-img {
+    height: 68px;
+    object-fit: contain;
+}
+
+.nav-link {
+    font-size: 16px;
+    font-weight: 600;
+    color: #344054;
+    margin: 0 18px;
+}
+
+.nav-link:hover {
+    color: #0077ff;
+}
+
+.btn-login {
+    border: 2px solid #0077ff;
+    color: #0077ff;
+    background: white;
+    border-radius: 40px;
+    padding: 10px 30px;
+    font-weight: 700;
+}
+
+.btn-register {
+    border: none;
+    color: white;
+    background: linear-gradient(135deg, #0077ff, #00a2ff);
+    border-radius: 40px;
+    padding: 12px 32px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0,119,255,0.25);
+}
+
+/* HERO */
+.hero-section {
+    position: relative;
+    min-height: 85vh;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(0,119,255,0.12), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(0,162,255,0.12), transparent 30%),
+        linear-gradient(135deg, #f8fbff 0%, #eef5ff 50%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px 80px;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.top-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #edf5ff;
+    color: #0d6efd;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 50px;
+    margin-bottom: 34px;
+    box-shadow: 0 8px 30px rgba(13,110,253,0.10);
+    animation: fadeUp 0.8s ease both;
+}
+
+.hero-title {
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #0b1324;
+    margin-bottom: 22px;
+    letter-spacing: -2px;
+    animation: fadeUp 1s ease both;
+}
+
+.hero-title span {
+    background: linear-gradient(90deg, #0066ff, #00a2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 27px;
+    color: #5f6b7a;
+    font-weight: 400;
+    margin-bottom: 55px;
+    animation: fadeUp 1.2s ease both;
+}
+
+/* SEARCH */
+.search-container {
+    width: 100%;
+    max-width: 1220px;
+    background: white;
+    border-radius: 90px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 30px 80px rgba(0, 119, 255, 0.14);
+    border: 1px solid #edf1f7;
+    animation: fadeUp 1.4s ease both;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0 24px;
+}
+
+.search-item i {
+    color: #0d6efd;
+    font-size: 25px;
+    margin-right: 15px;
+}
+
+.search-item input,
+.search-item select {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 17px;
+    font-weight: 500;
+    color: #344054;
+    background: transparent;
+}
+
+.divider {
+    width: 1px;
+    height: 45px;
+    background: #e6edf5;
+}
+
+.search-btn {
+    border: none;
+    background: linear-gradient(135deg, #0077ff, #00a2ff);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 18px 48px;
+    border-radius: 60px;
+    transition: 0.35s ease;
+    box-shadow: 0 12px 30px rgba(0,119,255,0.25);
+}
+
+.search-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0,119,255,0.35);
+}
+
+/* CATEGORY */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 45px;
+    color: #0b1324;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 22px;
+    padding: 25px 28px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.35s ease;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 55px rgba(15,23,42,0.12);
+    border-color: #bcd7ff;
+}
+
+.category-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.category-icon {
+    height: 46px;
+    width: 46px;
+    border-radius: 50%;
+    background: #eef6ff;
+    color: #0077ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+/* STATS */
+.stats-section {
+    padding: 35px 0 75px;
+    background: #f6f9ff;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box h2 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #0077ff;
+}
+
+.stat-box p {
+    color: #667085;
+    font-weight: 600;
+}
+
+/* COMPANIES */
+.company-section {
+    background: #ffffff;
+}
+
+.company-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e5eaf2;
+    padding: 30px;
+    text-align: center;
+    min-height: 250px;
+    transition: 0.35s ease;
+}
+
+.company-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 65px rgba(15,23,42,0.12);
+}
+
+.company-logo {
+    height: 58px;
+    width: 100px;
+    margin: auto;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eaf3ff, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #0077ff;
+    margin-bottom: 20px;
+}
+
+/* LOGIN */
+.login-section {
+    background: linear-gradient(135deg, #eaf3ff, #ffffff);
+    scroll-margin-top: 110px;
+}
+
+.login-card {
+    background: white;
+    border-radius: 28px;
+    padding: 42px;
+    box-shadow: 0 25px 75px rgba(15,23,42,0.14);
+    border: 1px solid #e5eaf2;
+}
+
+.form-control,
+.form-select {
+    height: 52px;
+    border-radius: 15px;
+}
+
+/* FOOTER */
+.footer {
+    background: #07142f;
+    color: #cbd5e1;
+    padding: 45px 0 25px;
+}
+
+.footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 992px) {
+    .navbar {
+        height: auto;
+        padding: 15px 25px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-subtitle {
+        font-size: 21px;
+    }
+
+    .search-container {
+        flex-direction: column;
+        border-radius: 35px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .search-item {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .search-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+@media(max-width: 576px) {
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .logo-img {
+        height: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+            <img src="/images/logo1.png" class="logo-img" alt="InspiHire Logo">
+        </a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="#">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Companies</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Internships</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">For Employers</a></li>
+            </ul>
+
+            <div class="d-flex gap-3">
+                <a href="#login" class="btn btn-login">Login</a>
+                <a href="/register" class="btn btn-register">Register</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+
+    <div class="container hero-content">
+
+        <div class="top-badge">
+            <i class="bi bi-stars"></i>
+            Trusted recruitment platform for modern hiring
+        </div>
+
+        <h1 class="hero-title">
+            Find your dream job with <span>InspiHire</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Inspire People. Hire the Best.
+        </p>
+
+        <div class="search-container">
+
+            <div class="search-item">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Enter skills, designation, or company">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="search-item">
+                <i class="bi bi-briefcase"></i>
+                <select>
+                    <option>Select experience</option>
+                    <option>Fresher</option>
+                    <option>1 Year</option>
+                    <option>2 Years</option>
+                    <option>3+ Years</option>
+                </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="search-item">
+                <i class="bi bi-geo-alt"></i>
+                <input type="text" placeholder="Enter location">
+            </div>
+
+            <button class="search-btn">Search</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Explore jobs by category</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-house"></i></div>
+                        Remote
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-building"></i></div>
+                        MNC
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-mortarboard"></i></div>
+                        Internship
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-code-slash"></i></div>
+                        Software
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        Marketing
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-bar-chart"></i></div>
+                        Data Science
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-rocket"></i></div>
+                        Startup
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon"><i class="bi bi-gear"></i></div>
+                        Engineering
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-3 stat-box">
+                <h2>5L+</h2>
+                <p>Active Jobs</p>
+            </div>
+
+            <div class="col-md-3 stat-box">
+                <h2>25K+</h2>
+                <p>Companies</p>
+            </div>
+
+            <div class="col-md-3 stat-box">
+                <h2>10L+</h2>
+                <p>Candidates</p>
+            </div>
+
+            <div class="col-md-3 stat-box">
+                <h2>98%</h2>
+                <p>Hiring Success</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section company-section">
+    <div class="container">
+
+        <h2 class="section-title">Featured companies actively hiring</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="company-card">
+
+                    <div class="company-logo p-0 overflow-hidden" style="background:#000000;">
+                        <img src="/images/parvamlogo.png"
+                             alt="ParvaM Logo"
+                             style="width:100%; height:100%; object-fit:contain; border-radius:14px;">
+                    </div>
+
+                    <h5 class="fw-bold">ParvaM</h5>
+                    <p class="text-warning fw-bold fs-5">★★★★★ 5.0</p>
+                    <p class="text-muted">Software solutions and modern technology services</p>
+                    <button class="btn btn-login">View jobs</button>
+
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="company-card">
+                    <div class="company-logo">INFY</div>
+                    <h5 class="fw-bold">Infosys</h5>
+                    <p class="text-warning fw-bold">★ 4.1</p>
+                    <p class="text-muted">Digital services and technology solutions.</p>
+                    <button class="btn btn-login">View jobs</button>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="company-card">
+                    <div class="company-logo">AMZ</div>
+                    <h5 class="fw-bold">Amazon</h5>
+                    <p class="text-warning fw-bold">★ 4.2</p>
+                    <p class="text-muted">E-commerce, cloud, and technology leader.</p>
+                    <button class="btn btn-login">View jobs</button>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="company-card">
+                    <div class="company-logo">CAP</div>
+                    <h5 class="fw-bold">Capgemini</h5>
+                    <p class="text-warning fw-bold">★ 3.9</p>
+                    <p class="text-muted">Technology consulting and digital services.</p>
+                    <button class="btn btn-login">View jobs</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section login-section" id="login">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <h2 class="fw-bold display-6">One platform for candidates and HR teams.</h2>
+                <p class="text-muted fs-5 mt-3">
+                    Manage jobs, applications, interviews, feedback, and offer letters from one secure place.
+                </p>
+
+                <p><i class="bi bi-check-circle-fill text-primary"></i> Candidate application tracking</p>
+                <p><i class="bi bi-check-circle-fill text-primary"></i> HR dashboard and interview pipeline</p>
+                <p><i class="bi bi-check-circle-fill text-primary"></i> Offer letter PDF and email support</p>
+            </div>
+
+            <div class="col-lg-5 offset-lg-1">
+
+                <div class="login-card">
+                    <h3 class="fw-bold">Welcome back</h3>
+                    <p class="text-muted">Login to continue to your workspace</p>
+
+              <form action="/login" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Login as</label>
+                           <select class="form-select" name="role">
+    <option>Candidate</option>
+    <option>HR Manager</option>
+    <option>Interviewer</option>
+</select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email address</label>
+                            <input type="email"
+       class="form-control"
+       placeholder="name@example.com"
+       name="email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password</label>
+                           <input type="password"
+       class="form-control"
+       placeholder="Enter password"
+       name="password">
+                        </div>
+
+                        <button class="btn btn-register w-100">Sign in securely</button>
+
+                        <p class="text-center mt-4">
+                            New candidate?
+                            <a href="/register" class="fw-semibold text-decoration-none">Create account</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <img src="/images/logo1.png" style="height:70px;background:white;border-radius:12px;padding:5px;">
+                <p class="mt-3">Inspire People. Hire the Best.</p>
+            </div>
+
+            <div class="col-md-2">
+                <h5 class="text-white">Company</h5>
+                <a href="#">About us</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+
+            <div class="col-md-2">
+                <h5 class="text-white">Jobs</h5>
+                <a href="#">Remote Jobs</a>
+                <a href="#">Internships</a>
+                <a href="#">Companies</a>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="text-white">For Employers</h5>
+                <p>Post jobs, manage candidates, schedule interviews, and hire faster.</p>
+            </div>
+
+        </div>
+
+        <hr>
+        <p class="text-center mb-0">© 2026 InspiHire.in. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

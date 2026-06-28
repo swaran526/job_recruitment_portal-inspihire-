@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HR Dashboard | InspiHire</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f9ff;
+    overflow-x:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:270px;
+    height:100vh;
+    background:linear-gradient(180deg,#0077ff,#005ce6);
+    padding:35px 25px;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:900;
+    margin-bottom:50px;
+}
+
+.logo span{
+    color:#9fd0ff;
+}
+
+.sidebar-menu{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar-menu li{
+    margin-bottom:18px;
+}
+
+.sidebar-menu a{
+    text-decoration:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 18px;
+    border-radius:16px;
+    transition:0.3s;
+}
+
+.sidebar-menu a:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateX(5px);
+}
+
+/* MAIN */
+
+.main-content{
+    margin-left:270px;
+    padding:40px;
+}
+
+/* TOPBAR */
+
+.topbar{
+    background:white;
+    padding:22px 30px;
+    border-radius:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    margin-bottom:35px;
+}
+
+.welcome h2{
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:#6b7280;
+}
+
+.profile-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.profile-circle{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0077ff,#00a2ff);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+}
+
+/* CARDS */
+
+.dashboard-card{
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 45px rgba(0,119,255,0.12);
+}
+
+.card-icon{
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:#edf5ff;
+    color:#0077ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.dashboard-card h3{
+    font-size:34px;
+    font-weight:800;
+}
+
+.dashboard-card p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+/* COMMON CARD */
+
+.table-card{
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    margin-top:40px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.06);
+    transition:0.4s;
+}
+
+.table-card:hover{
+    box-shadow:0 18px 45px rgba(0,119,255,0.10);
+}
+
+.form-control,
+.form-select{
+    height:52px;
+    border-radius:14px;
+    border:1px solid #dbe3ef;
+}
+
+textarea.form-control{
+    height:auto;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#0077ff;
+    box-shadow:0 0 0 0.2rem rgba(0,119,255,0.15);
+}
+
+.badge-status{
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.shortlisted{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.review{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+/* BUTTON */
+
+.post-btn{
+    border:none;
+    padding:12px 24px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#0077ff,#00a2ff);
+    color:white;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.post-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(0,119,255,0.22);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Inspi<span>Hire</span>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="#">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-briefcase-fill"></i>
+                Posted Jobs
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-people-fill"></i>
+                Candidates
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-calendar-check-fill"></i>
+                Interviews
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-bar-chart-fill"></i>
+                Analytics
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="bi bi-building-fill"></i>
+                Company Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="/">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+
+            <h2>
+                HR Dashboard 👋
+            </h2>
+
+            <p>
+                Manage recruitment and candidates with InspiHire.
+            </p>
+
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-circle">
+                H
+            </div>
+
+            <div>
+                <h6 class="mb-0 fw-bold">
+                    HR Manager
+                </h6>
+
+                <small class="text-muted">
+                    Recruitment Team
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+
+                <h3>18</h3>
+
+                <p>
+                    Active Jobs
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <h3>245</h3>
+
+                <p>
+                    Applicants
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-person-check-fill"></i>
+                </div>
+
+                <h3>36</h3>
+
+                <p>
+                    Shortlisted
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <h3>92%</h3>
+
+                <p>
+                    Hiring Success
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JOB POST FORM -->
+
+    <div class="table-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Post New Job
+            </h4>
+
+        </div>
+
+        <form action="/post-job" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Job Title
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="title"
+                           placeholder="Enter job title">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Company Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="company"
+                           placeholder="Enter company name">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Location
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="location"
+                           placeholder="Enter location">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Salary
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="salary"
+                           placeholder="Enter salary">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Experience
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="experience"
+                           placeholder="Experience required">
+
+                </div>
+
+                <div class="col-12 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Job Description
+                    </label>
+
+                    <textarea class="form-control"
+                              rows="5"
+                              name="description"
+                              placeholder="Enter job description"></textarea>
+
+                </div>
+
+            </div>
+
+            <button class="post-btn">
+                Post Job
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- INTERVIEW SCHEDULING -->
+
+    <div class="table-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Schedule Interview
+            </h4>
+
+        </div>
+
+        <form action="/schedule-interview" method="post">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Candidate Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="candidateName"
+                           placeholder="Enter candidate name">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Candidate Email
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           name="candidateEmail"
+                           placeholder="Enter email">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Job Role
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="jobTitle"
+                           placeholder="Enter job role">
+
+                </div>
+
+                <div class="col-md-3 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Interview Date
+                    </label>
+
+                    <input type="date"
+                           class="form-control"
+                           name="interviewDate">
+
+                </div>
+
+                <div class="col-md-3 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Interview Time
+                    </label>
+
+                    <input type="time"
+                           class="form-control"
+                           name="interviewTime">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Interview Mode
+                    </label>
+
+                    <select class="form-select"
+                            name="interviewMode">
+
+                        <option>Online</option>
+                        <option>Offline</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label fw-bold">
+                        Meeting Link / Location
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="meetingLink"
+                           placeholder="Enter Google Meet link or office location">
+
+                </div>
+
+            </div>
+
+            <button class="post-btn">
+                Schedule Interview
+            </button>
+
+        </form>
+
+    </div><!-- OFFER LETTER GENERATION -->
+
+<div class="table-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">
+            Generate Offer Letter
+        </h4>
+
+    </div>
+
+    <form action="/generate-offer" method="post">
+
+        <div class="row">
+
+            <!-- Candidate Name -->
+
+            <div class="col-md-6 mb-4">
+
+                <label class="form-label fw-bold">
+                    Candidate Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="candidateName"
+                       placeholder="Enter candidate name"
+                       required>
+
+            </div>
+
+            <!-- Job Role -->
+
+            <div class="col-md-6 mb-4">
+
+                <label class="form-label fw-bold">
+                    Job Role
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="jobTitle"
+                       placeholder="Enter job role"
+                       required>
+
+            </div>
+
+            <!-- Company Name -->
+
+            <div class="col-md-6 mb-4">
+
+                <label class="form-label fw-bold">
+                    Company Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="company"
+                       placeholder="Enter company name"
+                       required>
+
+            </div>
+
+            <!-- Salary -->
+
+            <div class="col-md-6 mb-4">
+
+                <label class="form-label fw-bold">
+                    Salary Package
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="salary"
+                       placeholder="Example: ₹6 LPA"
+                       required>
+
+            </div>
+
+            <!-- Joining Date -->
+
+            <div class="col-md-6 mb-4">
+
+                <label class="form-label fw-bold">
+                    Joining Date
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       name="joiningDate"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit" class="btn btn-success w-100 py-3 fw-bold">
+
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+
+            Generate Offer Letter PDF
+
+        </button>
+
+    </form>
+
+</div>
+    <!-- RECENT APPLICANTS TABLE -->
+
+    <div class="table-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h4 class="fw-bold">
+                Recent Applicants
+            </h4>
+
+            <button class="post-btn">
+                Post New Job
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Applied Job</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Resume</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="app : ${applications}">
+
+                        <td th:text="${app.candidateName}">
+                            Candidate Name
+                        </td>
+
+                        <td th:text="${app.jobTitle}">
+                            Job Role
+                        </td>
+
+                        <td th:text="${app.company}">
+                            Company
+                        </td>
+
+                        <td>
+
+                            <span class="badge-status"
+
+                                  th:classappend="
+                                  ${app.status == 'Shortlisted'} ? 'bg-primary text-white' :
+                                  (${app.status == 'Rejected'} ? 'bg-danger text-white' :
+                                  'bg-success text-white')"
+
+                                  th:text="${app.status}">
+
+                                Applied
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a th:if="${app.resume != null}"
+                               th:href="@{'/uploads/' + ${app.resume}}"
+                               target="_blank"
+                               class="text-primary fw-bold text-decoration-none">
+
+                                View Resume
+
+                            </a>
+
+                            <span th:if="${app.resume == null}">
+                                No Resume
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex gap-2">
+
+                                <form action="/update-status" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${app.id}">
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="Shortlisted">
+
+                                    <button class="btn btn-success btn-sm">
+                                        Shortlist
+                                    </button>
+
+                                </form>
+
+                                <form action="/update-status" method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${app.id}">
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="Rejected">
+
+                                    <button class="btn btn-danger btn-sm">
+                                        Reject
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+<!-- SCHEDULED INTERVIEWS -->
+
+<div class="table-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="fw-bold">
+            Scheduled Interviews
+        </h4>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Candidate</th>
+                    <th>Job Role</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Mode</th>
+                    <th>Meeting</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="interview : ${interviews}">
+
+                    <td th:text="${interview.candidateName}">
+                        Swaran
+                    </td>
+
+                    <td th:text="${interview.jobTitle}">
+                        Java Developer
+                    </td>
+
+                    <td th:text="${interview.interviewDate}">
+                        2026-05-12
+                    </td>
+
+                    <td th:text="${interview.interviewTime}">
+                        10:00
+                    </td>
+
+                    <td th:text="${interview.interviewMode}">
+                        Online
+                    </td>
+
+                    <td>
+
+                        <a th:href="${interview.meetingLink}"
+                           target="_blank"
+                           class="text-primary fw-bold text-decoration-none">
+
+                            Join Meeting
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- GENERATED OFFER LETTERS -->
+
+<div class="table-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold">
+            Generated Offer Letters
+        </h4>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Job Role</th>
+                    <th>Company</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Offer Letter</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="offer : ${offerLetters}">
+
+                    <td th:text="${offer.candidateName}">Swaran K N</td>
+
+                    <td th:text="${offer.jobTitle}">Java Developer</td>
+
+                    <td th:text="${offer.company}">ParvaM</td>
+
+                    <td th:text="${offer.salary}">₹6 LPA</td>
+
+                    <td th:text="${offer.joiningDate}">2026-06-01</td>
+
+                    <td>
+                        <a th:href="@{'/offer-letters/' + ${offer.fileName}}"
+                           target="_blank"
+                           class="btn btn-primary btn-sm">
+                            Download
+                        </a>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<div class="table-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold">Hiring Analytics</h4>
+    </div>
+
+    <div style="max-width:360px;margin:auto;">
+        <canvas id="applicationChart"></canvas>
+    </div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('applicationChart');
+
+if(ctx){
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Applied', 'Shortlisted', 'Rejected'],
+            datasets: [{
+                data: [12, 6, 3],
+                borderWidth: 1
+            }]
+        }
+    });
+}
+</script>
+</body>
+</html>
